@@ -1,0 +1,52 @@
+<section class="bg-gradient-to-br from-brand-700 via-brand-600 to-brand-500 text-white">
+  <div class="container-page py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+    <div>
+      <p class="uppercase tracking-[0.2em] text-sm text-brand-100">New Season Drops</p>
+      <h1 class="text-4xl md:text-5xl font-bold leading-tight mt-4">Shop smarter with curated essentials.</h1>
+      <p class="mt-4 text-lg text-brand-100">Discover premium products, fast checkout, and secure shopping in one place.</p>
+      <div class="mt-6 flex flex-wrap gap-4">
+        <a routerLink="/products" class="btn-primary">Browse Products</a>
+        <a routerLink="/cart" class="btn-outline bg-white/10 text-white border-white/30 hover:bg-white/20">View Cart</a>
+      </div>
+    </div>
+    <div class="bg-white/10 rounded-3xl p-8 shadow-soft">
+      <div class="grid grid-cols-2 gap-4">
+        <div class="bg-white/20 rounded-xl p-4">
+          <p class="text-sm text-brand-100">Top-rated</p>
+          <p class="text-2xl font-bold">4.9/5</p>
+        </div>
+        <div class="bg-white/20 rounded-xl p-4">
+          <p class="text-sm text-brand-100">Fast delivery</p>
+          <p class="text-2xl font-bold">24-48h</p>
+        </div>
+        <div class="bg-white/20 rounded-xl p-4">
+          <p class="text-sm text-brand-100">Secure</p>
+          <p class="text-2xl font-bold">JWT Ready</p>
+        </div>
+        <div class="bg-white/20 rounded-xl p-4">
+          <p class="text-sm text-brand-100">Support</p>
+          <p class="text-2xl font-bold">24/7</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container-page py-12">
+  <div class="flex items-center justify-between">
+    <h2 class="text-2xl font-bold text-slate-900">Featured Products</h2>
+    <a routerLink="/products" class="text-sm font-semibold text-brand-700">View all</a>
+  </div>
+
+  <app-spinner *ngIf="loading"></app-spinner>
+
+  <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6" *ngIf="!loading">
+    <ng-container *ngIf="products$ | async as products">
+      <app-product-card
+        *ngFor="let product of products.slice(0, 6); trackBy: trackById"
+        [product]="product"
+        (add)="addToCart($event)">
+      </app-product-card>
+    </ng-container>
+  </div>
+</section>

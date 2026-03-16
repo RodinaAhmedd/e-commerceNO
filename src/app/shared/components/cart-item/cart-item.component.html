@@ -1,0 +1,14 @@
+<div class="flex flex-col md:flex-row gap-4 items-start md:items-center bg-white rounded-xl p-4 shadow-soft">
+  <img class="w-full md:w-28 h-28 object-cover rounded-lg" [src]="item.product.thumbnail" [alt]="item.product.title">
+  <div class="flex-1">
+    <h4 class="text-lg font-semibold text-slate-800">{{ item.product.title }}</h4>
+    <p class="text-sm text-slate-500">${{ item.product.price }} each</p>
+  </div>
+  <div class="flex items-center gap-3">
+    <button class="btn-outline" (click)="updateQuantity(item.quantity - 1)">-</button>
+    <span class="min-w-8 text-center font-semibold">{{ item.quantity }}</span>
+    <button class="btn-outline" (click)="updateQuantity(item.quantity + 1)">+</button>
+  </div>
+  <div class="text-lg font-semibold">${{ item.product.price * item.quantity }}</div>
+  <button class="text-sm text-red-500 hover:text-red-600" (click)="removeItem()">Remove</button>
+</div>

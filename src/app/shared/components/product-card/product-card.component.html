@@ -1,0 +1,11 @@
+<div class="bg-white rounded-xl shadow-soft p-4 h-full flex flex-col">
+  <img class="rounded-lg h-40 w-full object-cover" [src]="product.thumbnail" [alt]="product.title">
+  <div class="mt-4 flex-1">
+    <h3 class="text-lg font-semibold text-slate-800">{{ product.title }}</h3>
+    <p class="text-sm text-slate-500">{{ product.description }}</p>
+  </div>
+  <div class="mt-4 flex items-center justify-between">
+    <span class="text-lg font-bold text-slate-900">${{ product.price }}</span>
+    <button class="btn-primary" (click)="addToCart()">Add</button>
+  </div>
+</div>

@@ -1,0 +1,37 @@
+<section class="container-page py-12">
+  <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+    <div>
+      <h2 class="text-3xl font-bold text-slate-900">All Products</h2>
+      <p class="text-slate-500">Find something you love and add it to your cart.</p>
+    </div>
+
+    <div class="flex flex-col sm:flex-row gap-3">
+      <input class="input" type="text" placeholder="Search products..." [(ngModel)]="search" (input)="onSearchChange()">
+      <select class="input" [(ngModel)]="category" (change)="onSearchChange()">
+        <option value="all">All categories</option>
+        <option value="beauty">Beauty</option>
+        <option value="fragrances">Fragrances</option>
+        <option value="furniture">Furniture</option>
+        <option value="groceries">Groceries</option>
+        <option value="home-decoration">Home decoration</option>
+        <option value="laptops">Laptops</option>
+        <option value="mens-shirts">Men's shirts</option>
+        <option value="mens-shoes">Men's shoes</option>
+        <option value="smartphones">Smartphones</option>
+        <option value="womens-dresses">Women's dresses</option>
+      </select>
+    </div>
+  </div>
+
+  <app-spinner *ngIf="loading"></app-spinner>
+
+  <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6" *ngIf="!loading">
+    <ng-container *ngIf="filtered$ | async as products">
+      <app-product-card
+        *ngFor="let product of products; trackBy: trackById"
+        [product]="product"
+        (add)="addToCart($event)">
+      </app-product-card>
+    </ng-container>
+  </div>
+</section>
